@@ -1,0 +1,66 @@
+# ===============================
+# Python
+# ===============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+venv/
+.env/
+.env.*
+.venv/
+
+# ===============================
+# OS / Editor noise
+# ===============================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ===============================
+# Logs
+# ===============================
+*.log
+
+# ===============================
+# Docker
+# ===============================
+# Local volumes (never commit runtime data)
+pgdata/
+postgres-data/
+
+# Docker override files
+docker-compose.override.yml
+
+# ===============================
+# Grafana / Prometheus runtime state
+# ===============================
+grafana-data/
+prometheus-data/
+
+# ===============================
+# Secrets / credentials
+# ===============================
+*.pem
+*.key
+*.crt
+*.env
+
+# ===============================
+# Testing / misc
+# ===============================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ===============================
+# Mac screenshots accidentally dragged in
+# ===============================
+Screenshot*.png
