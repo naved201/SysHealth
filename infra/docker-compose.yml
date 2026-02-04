@@ -30,14 +30,20 @@ services:
     - grafana_data:/var/lib/grafana
     restart: unless-stopped
 
-  agent:
+  agent-1:
     build: ../agent
     environment:
-      DATABASE_URL: postgres://syshealth:syshealth_pw@postgres:5432/syshealth
+      HOST_ID: agent-1
     ports:
       - "8000:8000"
-    depends_on:
-      - postgres
+    restart: unless-stopped
+
+  agent-2:
+    build: ../agent
+    environment:
+      HOST_ID: agent-2
+    ports:
+      - "8002:8000"
     restart: unless-stopped
 
   api:
