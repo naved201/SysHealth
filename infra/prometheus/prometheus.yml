@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "syshealth-agent"
+    static_configs:
+      - targets: ["agent:8000"]   #python agent /metrics

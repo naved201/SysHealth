@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: syshealth
+      POSTGRES_USER: syshealth
+      POSTGRES_PASSWORD: syshealth_pw
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    volumes:
+    - grafana_data:/var/lib/grafana
+    restart: unless-stopped
+
+  agent:
+    build: ../agent
+    environment:
+      DATABASE_URL: postgres://syshealth:syshealth_pw@postgres:5432/syshealth
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ../server/app
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: syshealth
+      DB_USER: syshealth
+      DB_PASSWORD: syshealth_pw
+    depends_on:
+      - postgres
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  grafana_data:
